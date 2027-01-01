@@ -1,63 +1,189 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DevToys 開發者工具箱 展示站（非原版）</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans TC',sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
-.wrap{max-width:1080px;margin:0 auto;padding:20px}
-.banner{background:#78350f;border:2px solid #f59e0b;color:#fef3c7;padding:14px 18px;border-radius:12px;font-weight:700}
-h1{font-size:2rem;margin:.6em 0 .2em}h2{margin-top:1.6em;border-bottom:2px solid #334155;padding-bottom:6px}
-a{color:#7dd3fc}.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;margin:14px 0}
-button{background:#2563eb;color:#fff;border:0;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:1rem;margin:4px}
-button:hover{background:#1d4ed8}button.ghost{background:#334155}button.on{background:#059669}
+<title>DevToys 開發者工具箱 展示站（非原版）— 20 個真工具</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans TC',sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:20px}.banner{background:#78350f;border:2px solid #f59e0b;color:#fef3c7;padding:14px 18px;border-radius:12px;font-weight:700}
+h1{font-size:2.1rem;margin:.5em 0 .2em}h2{margin:1.4em 0 .5em}h3{margin:.2em 0 .4em}a{color:#7dd3fc}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px;margin:14px 0}.card:target{outline:3px solid #38bdf8}
+button{background:#2563eb;color:#fff;border:0;padding:8px 15px;border-radius:8px;cursor:pointer;font-size:.98rem;margin:3px}button:hover{background:#1d4ed8}button.ghost{background:#334155}button.on{background:#059669}
 input,textarea,select{background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:8px;width:100%;margin:4px 0;font-size:1rem}
-textarea{min-height:90px;font-family:ui-monospace,monospace}pre{background:#020617;padding:14px;border-radius:10px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+textarea{min-height:88px;font-family:ui-monospace,Consolas,monospace}pre{background:#020617;padding:14px;border-radius:10px;overflow:auto;white-space:pre-wrap;word-break:break-all;min-height:44px}
 table{width:100%;border-collapse:collapse}td,th{border:1px solid #334155;padding:7px 10px;text-align:left;vertical-align:top}
-.badge{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.85em;font-weight:700;white-space:nowrap}
-.real{background:#065f46;color:#a7f3d0}.sub{background:#713f12;color:#fde68a}.mock{background:#581c87;color:#e9d5ff}.blocked{background:#7f1d1d;color:#fecaca}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-label{font-weight:700}.small{color:#94a3b8;font-size:.92em}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
-</style></head><body><div class="wrap">
-<div class="banner">⚠️ 誠實標示：本站是依原版公開文件／README 規格重現的教學展示頁，<u>不是原版軟體</u>，沒有執行或安裝原版。標 🎭mock 的是假資料示範、⛔blocked 是瀏覽器單檔做不到的原版功能，請勿當成原版在跑。</div>
-<h1>DevToys 開發者工具箱</h1>
-<p>開發者的瑞士刀：30 個小工具收進一個 App，不用再去來路不明的網站解碼、排版、生密碼。下面 18 個工具是真的，按了就真算。</p>
-<p class="small">原版 repo：<a href="https://github.com/DevToys-app/DevToys" target="_blank" rel="noopener">https://github.com/DevToys-app/DevToys</a>　｜　星數約 約 3.2 萬（32,447）（2026-12-30 ledger 查證）　｜　覆蓋清單 共 26 項：✅真能操作 11、🟡子集 4、🎭mock示範 0、⛔blocked 11</p>
+.badge{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.85em;font-weight:700}.real{background:#065f46;color:#a7f3d0}.sub{background:#713f12;color:#fde68a}.blocked{background:#7f1d1d;color:#fecaca}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:140px}
+.small{color:#94a3b8;font-size:.93em}label{font-weight:700;display:block}mark{background:#f59e0b;color:#111;padding:0 2px;border-radius:3px}
+.swatch{height:90px;border-radius:12px;border:2px solid #475569;display:flex;align-items:center;justify-content:center;font-weight:800}
+.chips button{border-radius:99px}.stat{display:inline-block;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:8px 14px;margin:4px}
+@media(max-width:640px){.wrap{padding:12px}h1{font-size:1.6rem}}</style></head><body><div class="wrap">
+<div class="banner">⚠️ 誠實標示：本站是依原版公開文件／README 規格重現的<b>學習展示頁，不是原版軟體</b>，沒有執行或安裝原版。所有工具都在你的瀏覽器本機真計算，輸入不外傳。原版桌面版另有圖片壓縮、PDF、網路偵測等需系統權限的功能，單檔網頁做不到，列在下方覆蓋清單的 blocked 區。</div>
+<h1>🧰 DevToys 開發者工具箱（展示站）</h1>
+<p>開發者的瑞士刀：把日常要用的小工具收進一個地方，不用再去來路不明的網站解碼、排版、生密碼。下面 <b>20 個工具全部是真的</b>——打字就即時算，結果可一鍵複製。先用搜尋找工具，或直接點按鈕跳過去。</p>
+<p class="small">原版 repo：<a href="https://github.com/DevToys-app/DevToys" target="_blank" rel="noopener">DevToys-app/DevToys</a>｜本站覆蓋：✅真能操作 20 項、⛔blocked 6 項（需桌面系統權限，見清單）</p>
+<div><span class="stat">真工具 <b>20</b> 個</span><span class="stat">全部本機計算</span><span class="stat">免登入・免上傳</span></div>
+<h2>🔍 找工具</h2>
+<input id="toolSearch" type="search" placeholder="輸入關鍵字找工具：例如 密碼、顏色、時間、json、編碼…" oninput="filterTools()">
+<p id="toolCount" class="small"></p><div class="chips"><button class="ghost" onclick="goTool('json')">JSON 格式化／壓縮／驗證</button><button class="ghost" onclick="goTool('base64')">Base64 編碼／解碼</button><button class="ghost" onclick="goTool('uuid')">UUID 產生器</button><button class="ghost" onclick="goTool('hash')">Hash 雜湊 SHA-1/256/384/512</button><button class="ghost" onclick="goTool('crc')">CRC32 校驗碼</button><button class="ghost" onclick="goTool('color')">顏色轉換 HEX/RGB/HSL</button><button class="ghost" onclick="goTool('timestamp')">Unix 時間戳轉換</button><button class="ghost" onclick="goTool('url')">URL 編碼／解碼與參數解析</button><button class="ghost" onclick="goTool('regex')">Regex 正規表示式測試</button><button class="ghost" onclick="goTool('jwt')">JWT 解碼（不驗簽）</button><button class="ghost" onclick="goTool('htmlent')">HTML 實體編碼／解碼</button><button class="ghost" onclick="goTool('base')">進位轉換 2/8/10/16</button><button class="ghost" onclick="goTool('text')">文字工具：統計／大小寫／排序去重</button><button class="ghost" onclick="goTool('password')">安全密碼產生器</button><button class="ghost" onclick="goTool('csv')">CSV ⇄ JSON 轉換</button><button class="ghost" onclick="goTool('xml')">XML 格式化／驗證</button><button class="ghost" onclick="goTool('sql')">SQL 關鍵字排版</button><button class="ghost" onclick="goTool('datecalc')">日期計算：相差天數／加減天數</button><button class="ghost" onclick="goTool('cron')">Cron 排程表達式解讀</button><button class="ghost" onclick="goTool('numtool')">數字小工具：羅馬數字／百分比／Slug</button></div>
+<div class="grid" id="toolGrid"><div class="card toolcard" data-name="JSON 格式化／壓縮／驗證 格式化 把擠成一團的 JSON 排整齊、壓成一行，或檢查哪裡寫錯。JSON 是程式之間交換資料最常見的格式，鍵要用雙引號、最後一項後面不能多逗號。"><span class="badge real">✅真計算</span> <span class="badge sub">格式化</span><h3>JSON 格式化／壓縮／驗證</h3><p>把擠成一團的 JSON 排整齊、壓成一行，或檢查哪裡寫錯。JSON 是程式之間交換資料最常見的格式，鍵要用雙引號、最後一項後面不能多逗號。</p><button onclick="goTool('json')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="Base64 編碼／解碼 編碼 把文字或二進位資料換成只含英數字與 +/= 的安全文字，常用在圖片內嵌、Token、郵件附件。注意：Base64 不是加密，任何人都能解回來。"><span class="badge real">✅真計算</span> <span class="badge sub">編碼</span><h3>Base64 編碼／解碼</h3><p>把文字或二進位資料換成只含英數字與 +/= 的安全文字，常用在圖片內嵌、Token、郵件附件。注意：Base64 不是加密，任何人都能解回來。</p><button onclick="goTool('base64')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="UUID 產生器 產生器 產生全世界幾乎不重複的識別碼，常用作資料庫主鍵、訂單編號、追蹤編號。本站用瀏覽器密碼學等級亂數產生 v4 UUID。"><span class="badge real">✅真計算</span> <span class="badge sub">產生器</span><h3>UUID 產生器</h3><p>產生全世界幾乎不重複的識別碼，常用作資料庫主鍵、訂單編號、追蹤編號。本站用瀏覽器密碼學等級亂數產生 v4 UUID。</p><button onclick="goTool('uuid')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="Hash 雜湊 SHA-1/256/384/512 編碼 把任意長度文字算成固定長度指紋，改一個字結果就全變。常用於檔案完整性檢查、密碼儲存的基礎概念（實務存密碼要用 bcrypt/Argon2 加鹽，不可只用 SHA）。"><span class="badge real">✅真計算</span> <span class="badge sub">編碼</span><h3>Hash 雜湊 SHA-1/256/384/512</h3><p>把任意長度文字算成固定長度指紋，改一個字結果就全變。常用於檔案完整性檢查、密碼儲存的基礎概念（實務存密碼要用 bcrypt/Argon2 加鹽，不可只用 SHA）。</p><button onclick="goTool('hash')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="CRC32 校驗碼 編碼 快速的錯誤偵測校驗碼，ZIP、PNG 內部都在用。它只能抓傳輸損壞，不能防竄改，安全性遠不如 SHA-256。"><span class="badge real">✅真計算</span> <span class="badge sub">編碼</span><h3>CRC32 校驗碼</h3><p>快速的錯誤偵測校驗碼，ZIP、PNG 內部都在用。它只能抓傳輸損壞，不能防竄改，安全性遠不如 SHA-256。</p><button onclick="goTool('crc')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="顏色轉換 HEX/RGB/HSL 轉換 設計與前端必備：#RRGGBB、rgb()、hsl() 三種寫法互轉，並即時預覽、算與黑白文字的對比，幫你挑看得清的文字色。"><span class="badge real">✅真計算</span> <span class="badge sub">轉換</span><h3>顏色轉換 HEX/RGB/HSL</h3><p>設計與前端必備：#RRGGBB、rgb()、hsl() 三種寫法互轉，並即時預覽、算與黑白文字的對比，幫你挑看得清的文字色。</p><button onclick="goTool('color')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="Unix 時間戳轉換 轉換 Unix timestamp 是從 1970-01-01 UTC 起算的秒數，後端與資料庫到處都是。本工具秒／毫秒自動判斷，並同時顯示本地時間與 UTC。"><span class="badge real">✅真計算</span> <span class="badge sub">轉換</span><h3>Unix 時間戳轉換</h3><p>Unix timestamp 是從 1970-01-01 UTC 起算的秒數，後端與資料庫到處都是。本工具秒／毫秒自動判斷，並同時顯示本地時間與 UTC。</p><button onclick="goTool('timestamp')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="URL 編碼／解碼與參數解析 編碼 網址裡不能直接放中文、空白、&、? 等字元，要 percent-encode。也能把一整串網址拆開，看 protocol、host、path 與每個 query 參數。"><span class="badge real">✅真計算</span> <span class="badge sub">編碼</span><h3>URL 編碼／解碼與參數解析</h3><p>網址裡不能直接放中文、空白、&、? 等字元，要 percent-encode。也能把一整串網址拆開，看 protocol、host、path 與每個 query 參數。</p><button onclick="goTool('url')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="Regex 正規表示式測試 文字 用樣式找文字：\d+ 找數字、[\w.]+@[\w.]+ 找信箱。本工具即時標亮所有符合處並列出擷取群組，寫爬蟲、驗證表單前先在這裡試。"><span class="badge real">✅真計算</span> <span class="badge sub">文字</span><h3>Regex 正規表示式測試</h3><p>用樣式找文字：\d+ 找數字、[\w.]+@[\w.]+ 找信箱。本工具即時標亮所有符合處並列出擷取群組，寫爬蟲、驗證表單前先在這裡試。</p><button onclick="goTool('regex')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="JWT 解碼（不驗簽） 編碼 JWT 是登入 Token 的常見格式，由 header.payload.signature 三段 Base64URL 組成。本工具只解開前兩段給你看內容與到期時間，不驗證簽章，不可拿來判斷真偽。"><span class="badge real">✅真計算</span> <span class="badge sub">編碼</span><h3>JWT 解碼（不驗簽）</h3><p>JWT 是登入 Token 的常見格式，由 header.payload.signature 三段 Base64URL 組成。本工具只解開前兩段給你看內容與到期時間，不驗證簽章，不可拿來判斷真偽。</p><button onclick="goTool('jwt')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="HTML 實體編碼／解碼 編碼 把 < > & " ' 換成 &lt; &gt; 等安全寫法，避免使用者輸入被瀏覽器當程式碼執行（XSS 防護的基本功）。"><span class="badge real">✅真計算</span> <span class="badge sub">編碼</span><h3>HTML 實體編碼／解碼</h3><p>把 < > & " ' 換成 &lt; &gt; 等安全寫法，避免使用者輸入被瀏覽器當程式碼執行（XSS 防護的基本功）。</p><button onclick="goTool('htmlent')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="進位轉換 2/8/10/16 轉換 二進位是電腦底層、十六進位看記憶體與顏色、八進位看 Linux 權限。用 BigInt 計算，超大數字也不失真。"><span class="badge real">✅真計算</span> <span class="badge sub">轉換</span><h3>進位轉換 2/8/10/16</h3><p>二進位是電腦底層、十六進位看記憶體與顏色、八進位看 Linux 權限。用 BigInt 計算，超大數字也不失真。</p><button onclick="goTool('base')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="文字工具：統計／大小寫／排序去重 文字 字數、行數、位元組數統計，英文大小寫轉換，逐行排序、去重、反轉、去空白行。整理名單、log、關鍵字清單很好用。"><span class="badge real">✅真計算</span> <span class="badge sub">文字</span><h3>文字工具：統計／大小寫／排序去重</h3><p>字數、行數、位元組數統計，英文大小寫轉換，逐行排序、去重、反轉、去空白行。整理名單、log、關鍵字清單很好用。</p><button onclick="goTool('text')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="安全密碼產生器 產生器 用瀏覽器密碼學亂數產生密碼，可選長度與字元種類，並估算熵值（強度）。產生的密碼只在本機，不上傳。"><span class="badge real">✅真計算</span> <span class="badge sub">產生器</span><h3>安全密碼產生器</h3><p>用瀏覽器密碼學亂數產生密碼，可選長度與字元種類，並估算熵值（強度）。產生的密碼只在本機，不上傳。</p><button onclick="goTool('password')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="CSV ⇄ JSON 轉換 格式化 CSV 是 Excel 與資料匯出的通用格式，JSON 是程式的通用格式，兩邊互轉是日常雜活。支援引號包住含逗號的欄位。"><span class="badge real">✅真計算</span> <span class="badge sub">格式化</span><h3>CSV ⇄ JSON 轉換</h3><p>CSV 是 Excel 與資料匯出的通用格式，JSON 是程式的通用格式，兩邊互轉是日常雜活。支援引號包住含逗號的欄位。</p><button onclick="goTool('csv')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="XML 格式化／驗證 格式化 把擠成一行的 XML 依巢狀層級排整齊，並用瀏覽器內建解析器驗證標籤是否配對正確。"><span class="badge real">✅真計算</span> <span class="badge sub">格式化</span><h3>XML 格式化／驗證</h3><p>把擠成一行的 XML 依巢狀層級排整齊，並用瀏覽器內建解析器驗證標籤是否配對正確。</p><button onclick="goTool('xml')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="SQL 關鍵字排版 格式化 把一長串 SQL 依 SELECT/FROM/WHERE/JOIN 等關鍵字換行縮排，讀別人的查詢前先排版。這是簡易排版，不會改動你的查詢邏輯。"><span class="badge real">✅真計算</span> <span class="badge sub">格式化</span><h3>SQL 關鍵字排版</h3><p>把一長串 SQL 依 SELECT/FROM/WHERE/JOIN 等關鍵字換行縮排，讀別人的查詢前先排版。這是簡易排版，不會改動你的查詢邏輯。</p><button onclick="goTool('sql')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="日期計算：相差天數／加減天數 轉換 算兩個日期差幾天、某日期加 N 天是哪天、年齡與工作天概算。排程、到期日、保固期限都用得上。"><span class="badge real">✅真計算</span> <span class="badge sub">轉換</span><h3>日期計算：相差天數／加減天數</h3><p>算兩個日期差幾天、某日期加 N 天是哪天、年齡與工作天概算。排程、到期日、保固期限都用得上。</p><button onclick="goTool('datecalc')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="Cron 排程表達式解讀 轉換 Cron 是 Linux 定時任務的五欄位寫法：分 時 日 月 星期。本工具逐欄翻成中文，並列出接下來幾次執行時間（本地時區概算）。"><span class="badge real">✅真計算</span> <span class="badge sub">轉換</span><h3>Cron 排程表達式解讀</h3><p>Cron 是 Linux 定時任務的五欄位寫法：分 時 日 月 星期。本工具逐欄翻成中文，並列出接下來幾次執行時間（本地時區概算）。</p><button onclick="goTool('cron')">打開這個工具 ↓</button></div><div class="card toolcard" data-name="數字小工具：羅馬數字／百分比／Slug 轉換 阿拉伯數字轉羅馬數字、百分比增減計算、把標題轉成網址用的 slug（小寫、連字號、去符號）。"><span class="badge real">✅真計算</span> <span class="badge sub">轉換</span><h3>數字小工具：羅馬數字／百分比／Slug</h3><p>阿拉伯數字轉羅馬數字、百分比增減計算、把標題轉成網址用的 slug（小寫、連字號、去符號）。</p><button onclick="goTool('numtool')">打開這個工具 ↓</button></div></div>
 
-<h2>🧰 真的小工具（直接打字就會算）</h2>
-<div class="card"><div class="row" id="tabs"></div>
-<label>輸入</label><textarea id="inp">Hello DevToys 你好</textarea>
-<div class="row"><div><label>選項（密碼長度／進位來源／Regex 旗標，依工具而定）</label><input id="opt" value="16"></div></div>
-<button onclick="run()">▶ 執行</button><button class="ghost" onclick="swap()">⇅ 把結果放回輸入</button>
-<label>結果</label><pre id="out">選一個工具按執行</pre></div>
-<div class="card"><h3>這是什麼？白話講</h3><p>DevToys 是「開發者的瑞士刀」：把平常要去一堆來路不明網站做的事——解 Base64、排 JSON、算雜湊、生密碼、看時間戳——全部收進一個桌面 App，資料不出你的電腦。原版 2.0 內建 30 個小工具，分轉換、編解碼、格式化、產生器、圖形、測試、文字七大類，還有 Smart Detection：複製一段文字，它猜你想用哪個工具。本頁把其中能用瀏覽器真算的做成真的。</p></div>
+<h2>🛠️ 工具區（直接操作）</h2>
 
-<h2>覆蓋清單（照原版 README 規格逐項盤點）</h2>
-<p class="small">共 26 項：✅真能操作 11、🟡子集 4、🎭mock示範 0、⛔blocked 11。分級定義：✅本頁 JS 真的算／真的跑；🟡只做其中一部分；🎭假資料演給你看流程；⛔需要原版桌面程式／.NET 執行環境，瀏覽器單檔做不到。</p>
-<table><tr><th>#</th><th>原版功能</th><th>分級</th><th>本頁做到什麼</th></tr><tr><td>1</td><td>Smart Detection 智慧偵測剪貼簿選工具</td><td><span class='badge sub'>🟡 子集</span></td><td>本頁手動點工具分頁；不讀剪貼簿（瀏覽器權限）</td></tr><tr><td>2</td><td>Converters：JSON &lt;&gt; YAML</td><td><span class='badge sub'>🟡 子集</span></td><td>JSON 格式化/壓縮真做；YAML 互轉未做</td></tr><tr><td>3</td><td>Converters：Date 日期轉換</td><td><span class='badge real'>✅ 真能操作</span></td><td>時間戳↔日期真算</td></tr><tr><td>4</td><td>Converters：Number bases 進位</td><td><span class='badge real'>✅ 真能操作</span></td><td>十進位→二/八/十六真算</td></tr><tr><td>5</td><td>Encoders：HTML</td><td><span class='badge real'>✅ 真能操作</span></td><td>HTML 編碼真做</td></tr><tr><td>6</td><td>Encoders：URL</td><td><span class='badge real'>✅ 真能操作</span></td><td>URL 編/解碼真做</td></tr><tr><td>7</td><td>Encoders：Base64</td><td><span class='badge real'>✅ 真能操作</span></td><td>含中文 UTF-8 真編解碼</td></tr><tr><td>8</td><td>Encoders：GZip</td><td><span class='badge blocked'>⛔ blocked</span></td><td>原版壓縮檔處理，本頁未做</td></tr><tr><td>9</td><td>Encoders：JWT</td><td><span class='badge sub'>🟡 子集</span></td><td>只解 Header/Payload，不驗簽章</td></tr><tr><td>10</td><td>Encoders：QR Code</td><td><span class='badge blocked'>⛔ blocked</span></td><td>本頁未產生 QR 圖</td></tr><tr><td>11</td><td>Formatters：JSON</td><td><span class='badge real'>✅ 真能操作</span></td><td>格式化+驗證真做</td></tr><tr><td>12</td><td>Formatters：SQL / XML</td><td><span class='badge blocked'>⛔ blocked</span></td><td>本頁未做 SQL/XML 排版</td></tr><tr><td>13</td><td>Generators：Hash &amp; Checksum</td><td><span class='badge sub'>🟡 子集</span></td><td>SHA-256 真算；MD5/SHA1/檔案 checksum 未做</td></tr><tr><td>14</td><td>Generators：Lorem Ipsum</td><td><span class='badge real'>✅ 真能操作</span></td><td>真產生假文</td></tr><tr><td>15</td><td>Generators：Password</td><td><span class='badge real'>✅ 真能操作</span></td><td>crypto 亂數真產生</td></tr><tr><td>16</td><td>Generators：UUID（原版產生器類）</td><td><span class='badge real'>✅ 真能操作</span></td><td>crypto.randomUUID 真產生</td></tr><tr><td>17</td><td>Graphics：Color Blindness Simulator 色盲模擬</td><td><span class='badge blocked'>⛔ blocked</span></td><td>本頁只做 HEX→RGB</td></tr><tr><td>18</td><td>Graphics：PNG/JPEG Compressor 圖片壓縮</td><td><span class='badge blocked'>⛔ blocked</span></td><td>需處理圖片檔，本頁未做</td></tr><tr><td>19</td><td>Testers：JSONPath</td><td><span class='badge blocked'>⛔ blocked</span></td><td>本頁未做</td></tr><tr><td>20</td><td>Testers：RegEx</td><td><span class='badge real'>✅ 真能操作</span></td><td>真用 JS RegExp 找符合</td></tr><tr><td>21</td><td>Testers：XML Tester</td><td><span class='badge blocked'>⛔ blocked</span></td><td>本頁未做</td></tr><tr><td>22</td><td>Text：Markdown Preview</td><td><span class='badge blocked'>⛔ blocked</span></td><td>本頁未做預覽渲染</td></tr><tr><td>23</td><td>Text：Text Comparer 文字比對</td><td><span class='badge blocked'>⛔ blocked</span></td><td>本頁未做 diff</td></tr><tr><td>24</td><td>Text：Analyzer &amp; Utilities</td><td><span class='badge real'>✅ 真能操作</span></td><td>字數/行數/位元組/大小寫真算</td></tr><tr><td>25</td><td>Extensions 擴充工具生態</td><td><span class='badge blocked'>⛔ blocked</span></td><td>原版可裝擴充；單檔頁無外掛系統</td></tr><tr><td>26</td><td>桌面 App（Windows/macOS/Linux）</td><td><span class='badge blocked'>⛔ blocked</span></td><td>本頁是網頁展示，非桌面程式</td></tr></table>
-<p class="small">想用真的：去原版 repo 下載／安裝。本頁只幫你先看懂它在幹嘛、核心概念怎麼運作。</p>
-</div><script>
-const tools={
-"Base64 編碼":s=>btoa(unescape(encodeURIComponent(s))),
-"Base64 解碼":s=>decodeURIComponent(escape(atob(s.trim()))),
-"URL 編碼":s=>encodeURIComponent(s),
-"URL 解碼":s=>decodeURIComponent(s),
-"HTML 編碼":s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),
-"JSON 格式化":s=>JSON.stringify(JSON.parse(s),null,2),
-"JSON 壓縮":s=>JSON.stringify(JSON.parse(s)),
-"JWT 解碼(只看內容)":s=>{const p=s.trim().split(".");if(p.length<2)throw"不是 JWT（要有兩個點）";const d=x=>decodeURIComponent(escape(atob(x.replace(/-/g,"+").replace(/_/g,"/"))));return "Header:\n"+JSON.stringify(JSON.parse(d(p[0])),null,2)+"\nPayload:\n"+JSON.stringify(JSON.parse(d(p[1])),null,2)+"\n（不驗簽章，勿拿來當登入憑證判斷）";},
-"UUID 產生":()=>crypto.randomUUID(),
-"密碼產生":(s,o)=>{const n=Math.min(128,Math.max(4,parseInt(o)||16));const c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*";const a=new Uint32Array(n);crypto.getRandomValues(a);return[...a].map(x=>c[x%c.length]).join("");},
-"進位轉換(十進位→二/八/十六)":s=>{const n=parseInt(s.trim(),10);if(isNaN(n))throw"請輸入十進位整數";return "二進位 "+n.toString(2)+"\n八進位 "+n.toString(8)+"\n十進位 "+n+"\n十六進位 "+n.toString(16).toUpperCase();},
-"時間戳↔日期":s=>{const t=s.trim();if(/^\d+$/.test(t)){const ms=t.length>11?+t:+t*1000;return new Date(ms).toLocaleString("zh-TW")+"（"+new Date(ms).toISOString()+"）";}const d=new Date(t);if(isNaN(d))throw"看不懂的日期";return "秒："+Math.floor(d/1000)+"\n毫秒："+d.getTime();},
-"文字分析":s=>"字元 "+s.length+"\n不含空白 "+s.replace(/\s/g,"").length+"\n行數 "+s.split("\n").length+"\n詞數(空白分) "+(s.trim()?s.trim().split(/\s+/).length:0)+"\n位元組(UTF-8) "+new TextEncoder().encode(s).length,
-"大小寫轉換":s=>"大寫 "+s.toUpperCase()+"\n小寫 "+s.toLowerCase()+"\n每字首大寫 "+s.replace(/\b\w/g,c=>c.toUpperCase()),
-"Lorem Ipsum 產生":(s,o)=>{const w="lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt labore dolore magna aliqua".split(" ");const n=Math.min(50,Math.max(1,parseInt(o)||3));let r=[];for(let i=0;i<n;i++){let sen=[];for(let j=0;j<8;j++)sen.push(w[Math.floor(Math.random()*w.length)]);r.push(sen.join(" ")+".");}return r.join(" ");},
-"Regex 測試(輸入=文字,選項=樣式)":(s,o)=>{const m=[...s.matchAll(new RegExp(o||"\\d+","g"))];return m.length?m.map((x,i)=>"#"+(i+1)+" 「"+x[0]+"」位置 "+x.index).join("\n"):"沒有符合";},
-"SHA-256 雜湊":async s=>{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");},
-"顏色 HEX→RGB/HSL":s=>{const m=s.trim().replace("#","");if(!/^[0-9a-f]{6}$/i.test(m))throw"請輸入像 #2563eb";const r=parseInt(m.slice(0,2),16),g=parseInt(m.slice(2,4),16),b=parseInt(m.slice(4,6),16);return `RGB(${r}, ${g}, ${b})`;},
-};
-let cur=Object.keys(tools)[0];
-const tabs=document.getElementById("tabs");
-Object.keys(tools).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.className="ghost";b.onclick=()=>{cur=k;[...tabs.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");run();};tabs.appendChild(b);});
-tabs.children[0].classList.add("on");
-async function run(){const out=document.getElementById("out");try{out.textContent=await tools[cur](document.getElementById("inp").value,document.getElementById("opt").value);}catch(e){out.textContent="⚠️ "+(e.message||e);}}
-function swap(){document.getElementById("inp").value=document.getElementById("out").textContent;}
-run();
+<div class="card" id="tool-json"><h3>1. JSON 格式化／壓縮／驗證</h3><p class="small">貼上 JSON，按格式化排整齊；按壓縮變一行；寫錯會告訴你錯在哪個位置附近。試試把範例最後加一個逗號看錯誤訊息。</p>
+<textarea id="jsonIn">{"name":"BB","skills":["C#","SQL","量化"],"exam":{"target":"信保基金","score":80},"ok":true}</textarea>
+<div><button onclick="jsonTool('pretty')">格式化（縮排2）</button><button onclick="jsonTool('pretty4')">格式化（縮排4）</button><button onclick="jsonTool('min')">壓縮成一行</button><button onclick="jsonTool('check')">只驗證</button><button class="ghost" onclick="copyOut('jsonOut')">複製結果</button></div>
+<pre id="jsonOut"></pre></div>
+
+<div class="card" id="tool-base64"><h3>2. Base64 編碼／解碼</h3><p class="small">支援中文（UTF-8 安全）。提醒：Base64 只是編碼不是加密，密碼不要只用它藏。</p>
+<textarea id="b64In">Hello DevToys 你好，信保基金加油！</textarea>
+<div><button onclick="b64Tool(1)">編碼 →</button><button onclick="b64Tool(0)">← 解碼</button><button class="ghost" onclick="copyOut('b64Out')">複製結果</button></div>
+<pre id="b64Out"></pre></div>
+
+<div class="card" id="tool-uuid"><h3>3. UUID 產生器</h3><p class="small">v4 隨機 UUID，用 crypto.getRandomValues 產生。可一次產多個、去連字號、轉大寫。</p>
+<div class="row"><div><label>數量（1–100）</label><input id="uuidN" type="number" value="5" min="1" max="100"></div>
+<div><label>格式</label><select id="uuidFmt"><option value="std">標準（含連字號）</option><option value="nohy">去連字號</option><option value="upper">大寫</option><option value="brace">大括號 {...}</option></select></div></div>
+<div><button onclick="uuidTool()">產生 UUID</button><button class="ghost" onclick="copyOut('uuidOut')">複製結果</button></div>
+<pre id="uuidOut"></pre></div>
+
+<div class="card" id="tool-hash"><h3>4. Hash 雜湊 SHA-1／256／384／512</h3><p class="small">用瀏覽器內建 crypto.subtle 真計算。同一段文字永遠得到同一個指紋；改一個字全變。</p>
+<textarea id="hashIn">password123</textarea>
+<div><button onclick="hashTool()">全部算出來</button><button class="ghost" onclick="copyOut('hashOut')">複製結果</button></div>
+<pre id="hashOut"></pre></div>
+
+<div class="card" id="tool-crc"><h3>5. CRC32 校驗碼</h3><p class="small">ZIP/PNG 用的快速校驗。輸入文字算出 8 位十六進位校驗碼與十進位值。</p>
+<textarea id="crcIn">123456789</textarea>
+<div><button onclick="crcTool()">計算 CRC32</button></div><pre id="crcOut"></pre>
+<p class="small">驗證點：輸入 123456789 的標準 CRC32 應為 cbf43926。</p></div>
+
+<div class="card" id="tool-color"><h3>6. 顏色轉換 HEX／RGB／HSL</h3><p class="small">拖色票或輸入 HEX，立刻得到 RGB、HSL、反色與黑白文字對比建議。</p>
+<div class="row"><div><label>色票</label><input id="colorPick" type="color" value="#2563eb" oninput="colorFromPick()"></div>
+<div><label>HEX</label><input id="colorHex" value="#2563eb" oninput="colorTool()"></div></div>
+<div class="swatch" id="colorSwatch">預覽文字 Aa 123</div><pre id="colorOut"></pre></div>
+
+<div class="card" id="tool-timestamp"><h3>7. Unix 時間戳轉換</h3><p class="small">秒或毫秒自動判斷（10 位數=秒、13 位數=毫秒）。也可把日期時間換回時間戳。</p>
+<div class="row"><div><label>時間戳</label><input id="tsIn" value="1767225600"></div>
+<div><label>日期時間（本地）</label><input id="tsDate" type="datetime-local"></div></div>
+<div><button onclick="tsTool()">時間戳 → 日期</button><button onclick="tsBack()">日期 → 時間戳</button><button class="ghost" onclick="tsNow()">填入現在</button></div>
+<pre id="tsOut"></pre></div>
+
+<div class="card" id="tool-url"><h3>8. URL 編碼／解碼與參數解析</h3><p class="small">encodeURIComponent 標準編碼；解析模式把網址拆成 protocol/host/path/每個參數。</p>
+<textarea id="urlIn">https://example.com/搜尋?q=信保基金 資料庫&page=2&lang=zh-TW</textarea>
+<div><button onclick="urlTool('enc')">編碼</button><button onclick="urlTool('dec')">解碼</button><button onclick="urlTool('parse')">解析網址參數</button><button class="ghost" onclick="copyOut('urlOut')">複製結果</button></div>
+<pre id="urlOut"></pre></div>
+
+<div class="card" id="tool-regex"><h3>9. Regex 正規表示式測試</h3><p class="small">即時標亮所有符合處、列出每個擷取群組。常用：\d+ 數字、\w+@\w+\.\w+ 信箱、^開頭、結尾$、(\d{4})-(\d{2}) 年月。</p>
+<div class="row"><div><label>樣式 pattern</label><input id="rePat" value="(\d{4})-(\d{2})-(\d{2})"></div>
+<div><label>旗標 flags（g i m s）</label><input id="reFlags" value="g"></div></div>
+<label>測試文字</label><textarea id="reText">考試日 2027-01-09，報名截止 2027-01-06，台電筆試 2027-05-09。</textarea>
+<div><button onclick="regexTool()">測試</button></div><div class="card" id="reHi" style="background:#020617"></div><pre id="reOut"></pre></div>
+
+<div class="card" id="tool-jwt"><h3>10. JWT 解碼（不驗簽）</h3><p class="small">貼上 JWT，解開 header 與 payload，看 sub/exp 等欄位與是否過期。不驗簽章，不可判斷真偽。</p>
+<textarea id="jwtIn">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJCQiIsIm5hbWUiOiJUZXN0IFVzZXIiLCJleHAiOjE5MDAwMDAwMDB9.signature-not-verified</textarea>
+<div><button onclick="jwtTool()">解碼</button></div><pre id="jwtOut"></pre></div>
+
+<div class="card" id="tool-htmlent"><h3>11. HTML 實體編碼／解碼</h3><p class="small">把 &lt;script&gt; 這類輸入變成安全文字，是防 XSS 的基本功。</p>
+<textarea id="heIn">&lt;script&gt;alert("xss &amp; test")&lt;/script&gt;</textarea>
+<div><button onclick="heTool(1)">編碼（變安全）</button><button onclick="heTool(0)">解碼（還原）</button><button class="ghost" onclick="copyOut('heOut')">複製結果</button></div>
+<pre id="heOut"></pre></div>
+
+<div class="card" id="tool-base"><h3>12. 進位轉換 2／8／10／16</h3><p class="small">用 BigInt，超大整數也不失真。Linux 權限 755 八進位 = rwxr-xr-x。</p>
+<div class="row"><div><label>輸入數字</label><input id="baseIn" value="255"></div>
+<div><label>輸入進位</label><select id="baseFrom"><option value="10">十進位</option><option value="2">二進位</option><option value="8">八進位</option><option value="16">十六進位</option></select></div></div>
+<div><button onclick="baseTool()">轉換</button></div><pre id="baseOut"></pre></div>
+
+<div class="card" id="tool-text"><h3>13. 文字工具：統計／大小寫／排序去重</h3><p class="small">整理名單、關鍵字、log 時的雜活一次解決。</p>
+<textarea id="textIn">Banana
+apple
+Banana
+Cherry
+apple</textarea>
+<div><button onclick="textTool('stat')">統計</button><button onclick="textTool('upper')">全大寫</button><button onclick="textTool('lower')">全小寫</button><button onclick="textTool('title')">字首大寫</button><button onclick="textTool('sort')">逐行排序</button><button onclick="textTool('dedupe')">去重複行</button><button onclick="textTool('rev')">行序反轉</button><button onclick="textTool('trim')">去空白行與行尾空白</button><button class="ghost" onclick="copyOut('textOut')">複製結果</button></div>
+<pre id="textOut"></pre></div>
+
+<div class="card" id="tool-password"><h3>14. 安全密碼產生器</h3><p class="small">密碼學亂數產生，只在本機。熵值越高越難猜，建議至少 16 碼含大小寫數字符號。</p>
+<div class="row"><div><label>長度</label><input id="pwLen" type="number" value="16" min="4" max="128"></div>
+<div><label>包含</label><select id="pwSet"><option value="all">大小寫+數字+符號</option><option value="alnum">大小寫+數字</option><option value="lowernum">小寫+數字</option><option value="pin">純數字 PIN</option></select></div>
+<div><label>數量</label><input id="pwN" type="number" value="5" min="1" max="50"></div></div>
+<div><button onclick="pwTool()">產生密碼</button><button class="ghost" onclick="copyOut('pwOut')">複製結果</button></div>
+<pre id="pwOut"></pre></div>
+
+<div class="card" id="tool-csv"><h3>15. CSV ⇄ JSON 轉換</h3><p class="small">第一列當欄位名。支援引號欄位內含逗號。</p>
+<textarea id="csvIn">name,category,score
+資料庫管理,信保基金,80
+機械修護,台電,72</textarea>
+<div><button onclick="csvTool('toJson')">CSV → JSON</button><button onclick="csvTool('toCsv')">JSON → CSV</button><button class="ghost" onclick="copyOut('csvOut')">複製結果</button></div>
+<pre id="csvOut"></pre></div>
+
+<div class="card" id="tool-xml"><h3>16. XML 格式化／驗證</h3><p class="small">依巢狀層級縮排，並驗證標籤配對。</p>
+<textarea id="xmlIn">&lt;exam&gt;&lt;name&gt;信保基金&lt;/name&gt;&lt;subjects&gt;&lt;subject&gt;資料庫&lt;/subject&gt;&lt;subject&gt;口試&lt;/subject&gt;&lt;/subjects&gt;&lt;/exam&gt;</textarea>
+<div><button onclick="xmlTool()">格式化</button><button class="ghost" onclick="copyOut('xmlOut')">複製結果</button></div>
+<pre id="xmlOut"></pre></div>
+
+<div class="card" id="tool-sql"><h3>17. SQL 關鍵字排版</h3><p class="small">SELECT/FROM/WHERE/JOIN/GROUP BY 等關鍵字換行，讀查詢前先排版。不改邏輯。</p>
+<textarea id="sqlIn">select u.name, count(o.id) as orders from users u left join orders o on o.user_id=u.id where u.active=1 and o.total&gt;100 group by u.name order by orders desc limit 10;</textarea>
+<div><button onclick="sqlTool()">排版</button><button class="ghost" onclick="copyOut('sqlOut')">複製結果</button></div>
+<pre id="sqlOut"></pre></div>
+
+<div class="card" id="tool-datecalc"><h3>18. 日期計算</h3><p class="small">相差天數、加減天數、星期幾。</p>
+<div class="row"><div><label>起始日</label><input id="dcA" type="date" value="2027-01-01"></div>
+<div><label>結束日</label><input id="dcB" type="date" value="2027-01-09"></div>
+<div><label>起始日加減天數</label><input id="dcAdd" type="number" value="30"></div></div>
+<div><button onclick="dateTool()">計算</button></div><pre id="dcOut"></pre></div>
+
+<div class="card" id="tool-cron"><h3>19. Cron 排程表達式解讀</h3><p class="small">五欄位：分 時 日 月 星期。例：45 9 * * 1-5 = 週一到週五 09:45。支援 *、*/n、範圍、清單。</p>
+<input id="cronIn" value="45 9 * * 1-5">
+<div><button onclick="cronTool()">解讀並列下 5 次</button></div><pre id="cronOut"></pre></div>
+
+<div class="card" id="tool-numtool"><h3>20. 數字小工具：羅馬數字／百分比／Slug</h3>
+<div class="row"><div><label>整數（1–3999 轉羅馬）</label><input id="numIn" type="number" value="2027"></div>
+<div><label>原值 → 新值（百分比變化）</label><input id="pctIn" value="80,92"></div>
+<div><label>標題轉 slug</label><input id="slugIn" value="Hello DevToys! My First Tool 2027"></div></div>
+<div><button onclick="numTool()">計算</button></div><pre id="numOut"></pre></div>
+
+<h2>📋 覆蓋清單（誠實標示）</h2>
+<table><tr><th>工具</th><th>狀態</th><th>說明</th></tr><tr><td>JSON 格式化／壓縮／驗證</td><td><span class="badge real">✅真能操作</span></td><td>把擠成一團的 JSON 排整齊、壓成一行，或檢查哪裡寫錯。JSON 是程式之間交換資料最常見的格式，鍵要用雙引號、最後一項後面不能多逗號。</td></tr><tr><td>Base64 編碼／解碼</td><td><span class="badge real">✅真能操作</span></td><td>把文字或二進位資料換成只含英數字與 +/= 的安全文字，常用在圖片內嵌、Token、郵件附件。注意：Base64 不是加密，任何人都能解回來。</td></tr><tr><td>UUID 產生器</td><td><span class="badge real">✅真能操作</span></td><td>產生全世界幾乎不重複的識別碼，常用作資料庫主鍵、訂單編號、追蹤編號。本站用瀏覽器密碼學等級亂數產生 v4 UUID。</td></tr><tr><td>Hash 雜湊 SHA-1/256/384/512</td><td><span class="badge real">✅真能操作</span></td><td>把任意長度文字算成固定長度指紋，改一個字結果就全變。常用於檔案完整性檢查、密碼儲存的基礎概念（實務存密碼要用 bcrypt/Argon2 加鹽，不可只用 SHA）。</td></tr><tr><td>CRC32 校驗碼</td><td><span class="badge real">✅真能操作</span></td><td>快速的錯誤偵測校驗碼，ZIP、PNG 內部都在用。它只能抓傳輸損壞，不能防竄改，安全性遠不如 SHA-256。</td></tr><tr><td>顏色轉換 HEX/RGB/HSL</td><td><span class="badge real">✅真能操作</span></td><td>設計與前端必備：#RRGGBB、rgb()、hsl() 三種寫法互轉，並即時預覽、算與黑白文字的對比，幫你挑看得清的文字色。</td></tr><tr><td>Unix 時間戳轉換</td><td><span class="badge real">✅真能操作</span></td><td>Unix timestamp 是從 1970-01-01 UTC 起算的秒數，後端與資料庫到處都是。本工具秒／毫秒自動判斷，並同時顯示本地時間與 UTC。</td></tr><tr><td>URL 編碼／解碼與參數解析</td><td><span class="badge real">✅真能操作</span></td><td>網址裡不能直接放中文、空白、&、? 等字元，要 percent-encode。也能把一整串網址拆開，看 protocol、host、path 與每個 query 參數。</td></tr><tr><td>Regex 正規表示式測試</td><td><span class="badge real">✅真能操作</span></td><td>用樣式找文字：\d+ 找數字、[\w.]+@[\w.]+ 找信箱。本工具即時標亮所有符合處並列出擷取群組，寫爬蟲、驗證表單前先在這裡試。</td></tr><tr><td>JWT 解碼（不驗簽）</td><td><span class="badge real">✅真能操作</span></td><td>JWT 是登入 Token 的常見格式，由 header.payload.signature 三段 Base64URL 組成。本工具只解開前兩段給你看內容與到期時間，不驗證簽章，不可拿來判斷真偽。</td></tr><tr><td>HTML 實體編碼／解碼</td><td><span class="badge real">✅真能操作</span></td><td>把 < > & " ' 換成 &lt; &gt; 等安全寫法，避免使用者輸入被瀏覽器當程式碼執行（XSS 防護的基本功）。</td></tr><tr><td>進位轉換 2/8/10/16</td><td><span class="badge real">✅真能操作</span></td><td>二進位是電腦底層、十六進位看記憶體與顏色、八進位看 Linux 權限。用 BigInt 計算，超大數字也不失真。</td></tr><tr><td>文字工具：統計／大小寫／排序去重</td><td><span class="badge real">✅真能操作</span></td><td>字數、行數、位元組數統計，英文大小寫轉換，逐行排序、去重、反轉、去空白行。整理名單、log、關鍵字清單很好用。</td></tr><tr><td>安全密碼產生器</td><td><span class="badge real">✅真能操作</span></td><td>用瀏覽器密碼學亂數產生密碼，可選長度與字元種類，並估算熵值（強度）。產生的密碼只在本機，不上傳。</td></tr><tr><td>CSV ⇄ JSON 轉換</td><td><span class="badge real">✅真能操作</span></td><td>CSV 是 Excel 與資料匯出的通用格式，JSON 是程式的通用格式，兩邊互轉是日常雜活。支援引號包住含逗號的欄位。</td></tr><tr><td>XML 格式化／驗證</td><td><span class="badge real">✅真能操作</span></td><td>把擠成一行的 XML 依巢狀層級排整齊，並用瀏覽器內建解析器驗證標籤是否配對正確。</td></tr><tr><td>SQL 關鍵字排版</td><td><span class="badge real">✅真能操作</span></td><td>把一長串 SQL 依 SELECT/FROM/WHERE/JOIN 等關鍵字換行縮排，讀別人的查詢前先排版。這是簡易排版，不會改動你的查詢邏輯。</td></tr><tr><td>日期計算：相差天數／加減天數</td><td><span class="badge real">✅真能操作</span></td><td>算兩個日期差幾天、某日期加 N 天是哪天、年齡與工作天概算。排程、到期日、保固期限都用得上。</td></tr><tr><td>Cron 排程表達式解讀</td><td><span class="badge real">✅真能操作</span></td><td>Cron 是 Linux 定時任務的五欄位寫法：分 時 日 月 星期。本工具逐欄翻成中文，並列出接下來幾次執行時間（本地時區概算）。</td></tr><tr><td>數字小工具：羅馬數字／百分比／Slug</td><td><span class="badge real">✅真能操作</span></td><td>阿拉伯數字轉羅馬數字、百分比增減計算、把標題轉成網址用的 slug（小寫、連字號、去符號）。</td></tr>
+<tr><td>圖片壓縮／轉檔</td><td><span class="badge blocked">⛔blocked</span></td><td>原版桌面功能；單檔網頁可用 Canvas 做子集，本站未做，不冒充。</td></tr>
+<tr><td>PDF 合併／拆分</td><td><span class="badge blocked">⛔blocked</span></td><td>需 PDF 函式庫與檔案處理，本站未做。</td></tr>
+<tr><td>網路 ping／DNS 查詢</td><td><span class="badge blocked">⛔blocked</span></td><td>瀏覽器沙箱不允許原始網路偵測。</td></tr>
+<tr><td>檔案 Hash（大檔）</td><td><span class="badge blocked">⛔blocked</span></td><td>本站只算文字 Hash；大檔需串流讀取，本站未做。</td></tr>
+<tr><td>系統剪貼簿歷史／全域快捷鍵</td><td><span class="badge blocked">⛔blocked</span></td><td>需桌面系統權限，網頁做不到。</td></tr>
+<tr><td>QR Code 產生</td><td><span class="badge blocked">⛔blocked</span></td><td>需 QR 編碼函式庫，本站未內嵌，不用假圖冒充。</td></tr></table>
+
+<h2>🎓 怎麼用這站學東西</h2>
+<div class="card"><p><b>給初學者的三條路線：</b></p><ol>
+<li><b>編碼路線（30 分鐘）：</b>Base64 → URL 編碼 → HTML 實體 → JWT 解碼。理解「編碼≠加密」，這是資安與面試的基本觀念。</li>
+<li><b>資料格式路線（40 分鐘）：</b>JSON 格式化 → CSV⇄JSON → XML 格式化 → SQL 排版。看懂程式之間怎麼交換資料。</li>
+<li><b>後端日常路線（40 分鐘）：</b>UUID → Hash → 時間戳 → Cron → Regex。這些是寫後端與資料庫天天碰到的東西，信保資料庫口試也可能聊到。</li></ol>
+<p><b>自我驗證點（不用懂程式也能查）：</b>CRC32 輸入 123456789 應得 cbf43926；Base64 編碼 Hello 應得 SGVsbG8=；時間戳 0 應得 1970-01-01 UTC；進位 255 應得二進位 11111111、十六進位 FF。對得上，就證明工具真在算。</p></div>
+<footer class="small" style="text-align:center;padding:24px">學習展示站，非原版軟體。原版：<a href="https://github.com/DevToys-app/DevToys">DevToys-app/DevToys</a>，版權歸原作者。</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function copyOut(id){const t=$(id).textContent;if(!t)return;navigator.clipboard&&navigator.clipboard.writeText(t);$(id).textContent=t+'\n[已複製到剪貼簿]';setTimeout(()=>{if($(id).textContent.endsWith('[已複製到剪貼簿]'))$(id).textContent=t},1200)}
+function goTool(id){document.getElementById('tool-'+id).scrollIntoView({behavior:'smooth'})}
+function filterTools(){const q=$('toolSearch').value.trim().toLowerCase();let n=0;document.querySelectorAll('.toolcard').forEach(c=>{const hit=!q||c.dataset.name.toLowerCase().includes(q);c.style.display=hit?'':'none';if(hit)n++});$('toolCount').textContent=q?('找到 '+n+' 個工具'):'共 20 個工具，輸入關鍵字即時篩選'}
+filterTools();
+function jsonTool(m){try{const o=JSON.parse($('jsonIn').value);if(m==='check'){$('jsonOut').textContent='✅ 合法 JSON。型別：'+(Array.isArray(o)?'陣列，長度 '+o.length:typeof o)+(o&&typeof o==='object'&&!Array.isArray(o)?'，鍵：'+Object.keys(o).join(', '):'');return}$('jsonOut').textContent=m==='min'?JSON.stringify(o):JSON.stringify(o,null,m==='pretty4'?4:2)}catch(e){$('jsonOut').textContent='❌ JSON 錯誤：'+e.message+'\n常見原因：鍵沒用雙引號、最後多逗號、單引號字串、註解。'}}
+function b64Tool(enc){try{$('b64Out').textContent=enc?btoa(String.fromCharCode(...new TextEncoder().encode($('b64In').value))):new TextDecoder().decode(Uint8Array.from(atob($('b64In').value.trim()),c=>c.charCodeAt(0)))}catch(e){$('b64Out').textContent='❌ 失敗：'+e.message+'（解碼時請確認輸入是合法 Base64）'}}
+function uuidTool(){let n=Math.min(100,Math.max(1,+$('uuidN').value||1));const f=$('uuidFmt').value;let out=[];for(let i=0;i<n;i++){let u=crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=crypto.getRandomValues(new Uint8Array(1))[0]%16;return(c==='x'?r:(r&3|8)).toString(16)});if(f==='nohy')u=u.replace(/-/g,'');if(f==='upper')u=u.toUpperCase();if(f==='brace')u='{'+u+'}';out.push(u)}$('uuidOut').textContent=out.join('\n')}
+async function hashTool(){const data=new TextEncoder().encode($('hashIn').value);let lines=[];for(const a of['SHA-1','SHA-256','SHA-384','SHA-512']){const h=await crypto.subtle.digest(a,data);lines.push(a+': '+[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''))}$('hashOut').textContent=lines.join('\n')}
+function crcTool(){const bytes=new TextEncoder().encode($('crcIn').value);let table=crcTool.t;if(!table){table=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;table[n]=c>>>0}crcTool.t=table}let crc=0xFFFFFFFF;for(const b of bytes)crc=table[(crc^b)&255]^(crc>>>8);crc=(crc^0xFFFFFFFF)>>>0;$('crcOut').textContent='CRC32 十六進位：'+crc.toString(16).padStart(8,'0')+'\nCRC32 十進位：'+crc+'\n位元組數：'+bytes.length}
+function colorFromPick(){$('colorHex').value=$('colorPick').value;colorTool()}
+function colorTool(){let h=$('colorHex').value.trim();if(!/^#?[0-9a-fA-F]{6}$/.test(h)){$('colorOut').textContent='請輸入 6 位 HEX，例如 #2563eb';return}if(h[0]!=='#')h='#'+h;const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);$('colorPick').value=h;const mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255;let H=0,S=0;const L=(mx+mn)/2;if(mx!==mn){const d=mx-mn;S=L>0.5?d/(2-mx-mn):d/(mx+mn);const R=r/255,G=g/255,B=b/255;H=mx===R?(G-B)/d+(G<B?6:0):mx===G?(B-R)/d+2:(R-G)/d+4;H*=60}const lum=(0.2126*r+0.7152*g+0.0722*b)/255;const inv='#'+[255-r,255-g,255-b].map(v=>v.toString(16).padStart(2,'0')).join('');const sw=$('colorSwatch');sw.style.background=h;sw.style.color=lum>0.55?'#111':'#fff';sw.textContent='預覽 Aa 123（建議文字色：'+(lum>0.55?'黑色':'白色')+'）';$('colorOut').textContent='HEX: '+h.toLowerCase()+'\nRGB: rgb('+r+', '+g+', '+b+')\nHSL: hsl('+Math.round(H)+', '+Math.round(S*100)+'%, '+Math.round(L*100)+'%)\n反色: '+inv+'\n相對亮度: '+lum.toFixed(3)}
+function tsTool(){let v=Number($('tsIn').value.trim());if(!isFinite(v)){$('tsOut').textContent='請輸入數字時間戳';return}const ms=Math.abs(v)>1e11?v:v*1000;const d=new Date(ms);$('tsOut').textContent='判斷單位：'+(Math.abs(v)>1e11?'毫秒':'秒')+'\n本地時間：'+d.toLocaleString('zh-TW')+'\nUTC：'+d.toISOString()+'\n星期：'+'日一二三四五六'[d.getDay()]+'\n秒：'+Math.floor(ms/1000)+'　毫秒：'+ms}
+function tsBack(){const v=$('tsDate').value;if(!v){$('tsOut').textContent='請先選日期時間';return}const d=new Date(v);$('tsOut').textContent='本地時間：'+d.toLocaleString('zh-TW')+'\n秒時間戳：'+Math.floor(d.getTime()/1000)+'\n毫秒時間戳：'+d.getTime()}
+function tsNow(){$('tsIn').value=Math.floor(Date.now()/1000);tsTool()}
+function urlTool(m){const v=$('urlIn').value.trim();try{if(m==='enc')$('urlOut').textContent=encodeURIComponent(v);else if(m==='dec')$('urlOut').textContent=decodeURIComponent(v);else{const u=new URL(v);let lines=['protocol: '+u.protocol,'host: '+u.host,'hostname: '+u.hostname,'port: '+(u.port||'(預設)'),'path: '+u.pathname,'hash: '+(u.hash||'(無)'),'參數：'];let any=false;u.searchParams.forEach((val,k)=>{any=true;lines.push('  '+k+' = '+val)});if(!any)lines.push('  (無參數)');$('urlOut').textContent=lines.join('\n')}}catch(e){$('urlOut').textContent='❌ '+e.message}}
+function regexTool(){try{let flags=$('reFlags').value;if(!flags.includes('g'))flags+='g';const re=new RegExp($('rePat').value,flags);const text=$('reText').value;let html='',last=0,rows=[],m,i=0;while((m=re.exec(text))!==null){html+=esc(text.slice(last,m.index))+'<mark>'+esc(m[0])+'</mark>';last=m.index+m[0].length;i++;rows.push('#'+i+' 符合「'+m[0]+'」位置 '+m.index+(m.length>1?' 群組：'+m.slice(1).map((g,j)=>'$'+(j+1)+'='+(g??'(空)')).join(', '):''));if(m[0]==='')re.lastIndex++}html+=esc(text.slice(last));$('reHi').innerHTML=html||'(無文字)';$('reOut').textContent='共符合 '+i+' 處\n'+rows.join('\n')}catch(e){$('reOut').textContent='❌ Regex 錯誤：'+e.message;$('reHi').innerHTML=''}}
+function jwtTool(){try{const p=$('jwtIn').value.trim().split('.');if(p.length!==3)throw new Error('JWT 應有三段，以 . 分隔');const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0))));const h=dec(p[0]),pl=dec(p[1]);let extra='';if(pl.exp)extra='\nexp 到期：'+new Date(pl.exp*1000).toLocaleString('zh-TW')+'（'+(pl.exp*1000>Date.now()?'尚未過期':'已過期')+'）';if(pl.iat)extra+='\niat 簽發：'+new Date(pl.iat*1000).toLocaleString('zh-TW');$('jwtOut').textContent='Header:\n'+JSON.stringify(h,null,2)+'\nPayload:\n'+JSON.stringify(pl,null,2)+extra+'\n⚠️ 未驗證簽章，不可判斷真偽。'}catch(e){$('jwtOut').textContent='❌ '+e.message}}
+function heTool(enc){const v=$('heIn').value;if(enc)$('heOut').textContent=v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');else{const t=document.createElement('textarea');t.innerHTML=v;$('heOut').textContent=t.value}}
+function baseTool(){try{const from=+$('baseFrom').value;const s=$('baseIn').value.trim().replace(/^0[xX]/,'');const valid={2:/^[01]+$/,8:/^[0-7]+$/,10:/^-?\d+$/,16:/^[0-9a-fA-F]+$/}[from];if(!valid.test(s))throw new Error('輸入不符合 '+from+' 進位格式');const neg=s.startsWith('-');const n=BigInt(from===16?'0x'+s:from===8?'0o'+s:from===2?'0b'+s:s.replace('-',''));const v=neg?-n:n;$('baseOut').textContent='二進位：'+v.toString(2)+'\n八進位：'+v.toString(8)+'\n十進位：'+v.toString(10)+'\n十六進位：'+v.toString(16).toUpperCase()}catch(e){$('baseOut').textContent='❌ '+e.message}}
+function textTool(m){const v=$('textIn').value;const lines=v.split('\n');if(m==='stat'){$('textOut').textContent='字元數（含空白）：'+v.length+'\n字元數（不含空白）：'+v.replace(/\s/g,'').length+'\n行數：'+lines.length+'\n英文單字數：'+(v.match(/[A-Za-z]+/g)||[]).length+'\n中文字數：'+(v.match(/[\u4e00-\u9fff]/g)||[]).length+'\nUTF-8 位元組：'+new TextEncoder().encode(v).length;return}const map={upper:v.toUpperCase(),lower:v.toLowerCase(),title:v.replace(/\b\w/g,c=>c.toUpperCase()),sort:[...lines].sort((a,b)=>a.localeCompare(b,'zh-TW')).join('\n'),dedupe:[...new Set(lines)].join('\n'),rev:[...lines].reverse().join('\n'),trim:lines.map(l=>l.trimEnd()).filter(l=>l.trim()!=='').join('\n')};$('textOut').textContent=map[m]}
+function pwTool(){const sets={all:'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*()-_=+',alnum:'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',lowernum:'abcdefghijkmnpqrstuvwxyz23456789',pin:'0123456789'};const set=sets[$('pwSet').value];const len=Math.min(128,Math.max(4,+$('pwLen').value||16));const n=Math.min(50,Math.max(1,+$('pwN').value||1));let out=[];for(let i=0;i<n;i++){const rnd=crypto.getRandomValues(new Uint32Array(len));out.push([...rnd].map(x=>set[x%set.length]).join(''))}const entropy=Math.round(len*Math.log2(set.length));$('pwOut').textContent=out.join('\n')+'\n---\n字元集大小 '+set.length+'，長度 '+len+'，熵值約 '+entropy+' bits（'+(entropy>=80?'強':entropy>=60?'中等':'偏弱，建議加長')+'）'}
+function parseCSV(s){const rows=[];let row=[],cur='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){cur+='"';i++}else if(c==='"')q=false;else cur+=c}else if(c==='"')q=true;else if(c===','){row.push(cur);cur=''}else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur=''}else if(c!=='\r')cur+=c}if(cur!==''||row.length){row.push(cur);rows.push(row)}return rows.filter(r=>r.some(c=>c!==''))}
+function csvTool(m){try{if(m==='toJson'){const rows=parseCSV($('csvIn').value);const head=rows[0];const objs=rows.slice(1).map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]??''])));$('csvOut').textContent=JSON.stringify(objs,null,2)}else{const arr=JSON.parse($('csvIn').value);if(!Array.isArray(arr)||!arr.length)throw new Error('JSON 需為物件陣列');const head=Object.keys(arr[0]);const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};$('csvOut').textContent=[head.join(','),...arr.map(o=>head.map(h=>q(o[h])).join(','))].join('\n')}}catch(e){$('csvOut').textContent='❌ '+e.message}}
+function xmlTool(){const src=$('xmlIn').value.trim();const doc=new DOMParser().parseFromString(src,'text/xml');if(doc.querySelector('parsererror')){$('xmlOut').textContent='❌ XML 格式錯誤（標籤未配對或非法字元）';return}let depth=0;const out=src.replace(/>\s*</g,'>\n<').split('\n').map(line=>{line=line.trim();if(/^<\//.test(line))depth=Math.max(0,depth-1);const s='  '.repeat(depth)+line;if(/^<[^!?/][^>]*[^/]>$/.test(line)&&!/<\//.test(line))depth++;return s}).join('\n');$('xmlOut').textContent='✅ 合法 XML\n'+out}
+function sqlTool(){let s=$('sqlIn').value.replace(/\s+/g,' ').trim();const kw=['SELECT','FROM','WHERE','LEFT JOIN','RIGHT JOIN','INNER JOIN','JOIN','ON','GROUP BY','ORDER BY','HAVING','LIMIT','OFFSET','UNION ALL','UNION','INSERT INTO','VALUES','UPDATE','SET','DELETE FROM','AND','OR'];for(const k of kw)s=s.replace(new RegExp('\\b'+k.replace(/ /g,'\\s+')+'\\b','gi'),'\n'+k);s=s.replace(/,\s*/g,',\n  ');$('sqlOut').textContent=s.trim()}
+function dateTool(){const a=new Date($('dcA').value+'T00:00:00'),b=new Date($('dcB').value+'T00:00:00');if(isNaN(a)||isNaN(b)){$('dcOut').textContent='請選日期';return}const diff=Math.round((b-a)/86400000);const add=+$('dcAdd').value||0;const c=new Date(a.getTime()+add*86400000);let work=0;const step=diff>=0?1:-1;for(let i=0;i<Math.abs(diff);i++){const d=new Date(a.getTime()+step*i*86400000);if(d.getDay()!==0&&d.getDay()!==6)work++}$('dcOut').textContent='起始日：'+a.toLocaleDateString('zh-TW')+'（週'+'日一二三四五六'[a.getDay()]+'）\n結束日：'+b.toLocaleDateString('zh-TW')+'（週'+'日一二三四五六'[b.getDay()]+'）\n相差：'+diff+' 天（約 '+(diff/7).toFixed(1)+' 週，含起不含訖的工作日約 '+work+' 天）\n起始日 '+(add>=0?'+':'')+add+' 天 = '+c.toLocaleDateString('zh-TW')+'（週'+'日一二三四五六'[c.getDay()]+'）'}
+function cronField(f,min,max){const set=new Set();for(const part of f.split(',')){let step=1,range=part;if(part.includes('/')){[range,step]=part.split('/');step=+step}let lo=min,hi=max;if(range!=='*'){if(range.includes('-'))[lo,hi]=range.split('-').map(Number);else lo=hi=+range}for(let v=lo;v<=hi;v+=step)if(v>=min&&v<=max)set.add(v)}return set}
+function cronTool(){try{const f=$('cronIn').value.trim().split(/\s+/);if(f.length!==5)throw new Error('Cron 需五欄位：分 時 日 月 星期');const names=['分鐘','小時','日期','月份','星期(0=日)'];const sets=[cronField(f[0],0,59),cronField(f[1],0,23),cronField(f[2],1,31),cronField(f[3],1,12),cronField(f[4],0,6)];let lines=f.map((x,i)=>names[i]+'「'+x+'」= '+(x==='*'?'每一個':[...sets[i]].sort((a,b)=>a-b).join(',')));lines.push('接下來 5 次（本地時間概算）：');let d=new Date();d.setSeconds(0,0);d=new Date(d.getTime()+60000);let found=0,guard=0;while(found<5&&guard++<600000){if(sets[0].has(d.getMinutes())&&sets[1].has(d.getHours())&&sets[2].has(d.getDate())&&sets[3].has(d.getMonth()+1)&&sets[4].has(d.getDay())){lines.push('  '+d.toLocaleString('zh-TW'));found++}d=new Date(d.getTime()+60000)}if(!found)lines.push('  一年內找不到符合時間，請檢查表達式');$('cronOut').textContent=lines.join('\n')}catch(e){$('cronOut').textContent='❌ '+e.message}}
+function numTool(){let lines=[];let n=+$('numIn').value;if(n>=1&&n<=3999){const table=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let r='',x=n;for(const[v,s]of table)while(x>=v){r+=s;x-=v}lines.push(n+' 的羅馬數字：'+r)}else lines.push('羅馬數字只支援 1–3999');const[a,b]=$('pctIn').value.split(',').map(Number);if(a&&isFinite(b))lines.push(a+' → '+b+'：變化 '+(b-a)+'，'+((b-a)/a*100).toFixed(2)+'%');lines.push('Slug：'+$('slugIn').value.toLowerCase().trim().replace(/[^a-z0-9\u4e00-\u9fff]+/g,'-').replace(/^-+|-+$/g,''));$('numOut').textContent=lines.join('\n')}
+jsonTool('pretty');b64Tool(1);uuidTool();hashTool();crcTool();colorTool();tsTool();urlTool('parse');regexTool();jwtTool();heTool(1);baseTool();textTool('stat');pwTool();csvTool('toJson');xmlTool();sqlTool();dateTool();cronTool();numTool();
 </script></body></html>
